@@ -5,18 +5,22 @@ export const lightTheme: Theme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#1976d2',
-      light: '#42a5f5',
-      dark: '#1565c0',
+      main: '#6c63ff',
+      light: '#928bff',
+      dark: '#4b42d1',
     },
     secondary: {
-      main: '#9c27b0',
-      light: '#ba68c8',
-      dark: '#7b1fa2',
+      main: '#ff6f91',
+      light: '#ff94ac',
+      dark: '#e05274',
     },
     background: {
-      default: '#f5f5f5',
+      default: '#f9f7ff',
       paper: '#ffffff',
+    },
+    text: {
+      primary: '#2b2250',
+      secondary: '#6b648d',
     },
   },
   typography: {
@@ -46,7 +50,9 @@ export const lightTheme: Theme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+          boxShadow: '0 18px 30px rgba(108, 99, 255, 0.12)',
+          border: '1px solid rgba(108, 99, 255, 0.08)',
+          backgroundImage: 'linear-gradient(145deg, #ffffff 0%, #f3f1ff 100%)',
         },
       },
     },
@@ -56,26 +62,29 @@ export const lightTheme: Theme = createTheme({
           textTransform: 'none',
           fontWeight: 500,
           padding: '10px 24px',
+          borderRadius: 999,
         },
         contained: {
           color: '#ffffff',
-          backgroundColor: '#1976d2',
+          backgroundImage: 'linear-gradient(135deg, #6c63ff 0%, #ff6f91 100%)',
+          boxShadow: '0 16px 30px rgba(108, 99, 255, 0.25)',
           '&:hover': {
-            backgroundColor: '#1565c0',
+            backgroundImage: 'linear-gradient(135deg, #5a52f1 0%, #ff5f85 100%)',
+            boxShadow: '0 18px 34px rgba(108, 99, 255, 0.35)',
           },
         },
         outlined: {
-          color: '#1976d2',
-          borderColor: '#1976d2',
+          color: '#4b42d1',
+          borderColor: 'rgba(108, 99, 255, 0.4)',
           '&:hover': {
-            borderColor: '#1565c0',
-            backgroundColor: 'rgba(25, 118, 210, 0.04)',
+            borderColor: 'rgba(108, 99, 255, 0.65)',
+            backgroundColor: 'rgba(108, 99, 255, 0.08)',
           },
         },
         text: {
-          color: '#1976d2',
+          color: '#4b42d1',
           '&:hover': {
-            backgroundColor: 'rgba(25, 118, 210, 0.04)',
+            backgroundColor: 'rgba(108, 99, 255, 0.08)',
           },
         },
       },
@@ -83,10 +92,32 @@ export const lightTheme: Theme = createTheme({
     MuiIconButton: {
       styleOverrides: {
         root: {
-          color: '#1976d2',
+          color: '#6c63ff',
           '&:hover': {
-            backgroundColor: 'rgba(25, 118, 210, 0.04)',
+            backgroundColor: 'rgba(108, 99, 255, 0.08)',
           },
+        },
+      },
+    },
+    MuiAppBar: {
+      styleOverrides: {
+        root: {
+          boxShadow: '0 18px 40px rgba(43, 34, 80, 0.08)',
+        },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundImage: 'none',
+        },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        filled: {
+          backgroundColor: 'rgba(108, 99, 255, 0.12)',
+          color: '#4b42d1',
         },
       },
     },

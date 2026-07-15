@@ -42,6 +42,9 @@ const AthleteCardPinterest: React.FC<AthleteCardPinterestProps> = ({
   isFavorite = false,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  const thumbnailSrc = athlete.thumbnail ? `${basePath}${athlete.thumbnail}` : '';
 
   // Varied card heights for masonry effect (Pinterest-style)
   const cardHeights = [280, 320, 300, 340, 310, 330];
@@ -80,25 +83,50 @@ const AthleteCardPinterest: React.FC<AthleteCardPinterestProps> = ({
           sx={{
             height: cardHeight,
             position: 'relative',
-            background: `linear-gradient(135deg, ${getColorForAthlete(athlete.name)} 0%, ${getColorForAthlete(athlete.name, true)} 100%)`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             overflow: 'hidden',
+            background:
+              thumbnailSrc && !imageError
+                ? undefined
+                : `linear-gradient(135deg, ${getColorForAthlete(athlete.name)} 0%, ${getColorForAthlete(athlete.name, true)} 100%)`,
+            '&:hover img': {
+              transform: 'scale(1.08)',
+            },
           }}
         >
-          {/* Emoji/Icon Placeholder */}
-          <Typography 
-            variant="h1" 
-            sx={{ 
-              fontSize: { xs: 60, sm: 80 }, 
-              opacity: 0.2,
-              transform: isHovered ? 'scale(1.1)' : 'scale(1)',
-              transition: 'transform 0.3s ease',
-            }}
-          >
-            {getEmojiForSport(athlete.sport)}
-          </Typography>
+          {thumbnailSrc && !imageError ? (
+            <Box
+              component="img"
+              src={thumbnailSrc}
+              alt={`${athlete.name} portrait`}
+              loading="lazy"
+              onError={() => setImageError(true)}
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                transition: 'transform 0.6s ease, filter 0.3s ease',
+                transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+                filter: isHovered ? 'brightness(1.05)' : 'brightness(0.96)',
+              }}
+            />
+          ) : (
+            <Typography
+              variant="h1"
+              sx={{
+                fontSize: { xs: 60, sm: 80 },
+                opacity: 0.25,
+                transform: isHovered ? 'scale(1.1)' : 'scale(1)',
+                transition: 'transform 0.3s ease',
+              }}
+            >
+              {getEmojiForSport(athlete.sport)}
+            </Typography>
+          )}
 
           {/* Gradient Overlay on Hover */}
           <Box
@@ -109,8 +137,8 @@ const AthleteCardPinterest: React.FC<AthleteCardPinterestProps> = ({
               right: 0,
               bottom: 0,
               background: isHovered
-                ? `linear-gradient(to bottom, ${alpha('#000', 0.4)} 0%, ${alpha('#000', 0.6)} 100%)`
-                : `linear-gradient(to bottom, transparent 0%, ${alpha('#000', 0.7)} 100%)`,
+                ? `linear-gradient(to bottom, ${alpha('#000', 0.25)} 0%, ${alpha('#000', 0.7)} 100%)`
+                : `linear-gradient(to bottom, ${alpha('#000', 0.05)} 0%, ${alpha('#000', 0.75)} 100%)`,
               transition: 'background 0.3s ease',
               display: 'flex',
               flexDirection: 'column',

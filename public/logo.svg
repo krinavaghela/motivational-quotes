@@ -1,0 +1,42 @@
+<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sparkGradient" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#6C63FF" />
+      <stop offset="45%" stop-color="#8F7BFF" />
+      <stop offset="100%" stop-color="#FF6F91" />
+    </linearGradient>
+    <linearGradient id="haloGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.9)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="160" height="160" rx="48" fill="url(#haloGradient)" />
+  <circle cx="80" cy="80" r="56" fill="url(#sparkGradient)" filter="url(#glow)" />
+
+  <path
+    d="M80 36 L86 62 L112 62 L90 78 L98 104 L80 88 L62 104 L70 78 L48 62 L74 62 Z"
+    fill="#fff"
+    opacity="0.92"
+  />
+
+  <text
+    x="80"
+    y="118"
+    text-anchor="middle"
+    font-family="'Poppins', 'Segoe UI', sans-serif"
+    font-size="28"
+    font-weight="700"
+    fill="#2B2250"
+  >
+    DM
+  </text>
+</svg>
+

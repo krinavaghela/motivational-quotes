@@ -1,6 +1,6 @@
 # Daily Motivation Quotes App 💪
 
-A beautiful, production-ready web application built with Next.js and Material UI that delivers daily motivational quotes with a modern Material Design interface and inspirational athlete stories.
+A beautiful, production-ready web application built with Next.js and Material UI that delivers daily motivational quotes with a modern Material Design interface.
 
 ## ✨ Features
 
@@ -10,7 +10,6 @@ A beautiful, production-ready web application built with Next.js and Material UI
 - **Random Quotes**: "New Quote" button to fetch random motivational quotes on demand
 - **Favorites System**: Save your favorite quotes to local storage
 - **Favorites Screen**: Beautiful grid view of all saved quotes
-- **Athletes & Mindset Section**: Pinterest-style grid of inspirational athlete stories
 - **Settings Page**: Comprehensive settings management
 - **Light/Dark Theme**: Toggle between light and dark modes with proper button visibility
 - **Daily Notifications**: Optional daily reminders with customizable time (browser notifications)
@@ -19,14 +18,6 @@ A beautiful, production-ready web application built with Next.js and Material UI
 - **Error Handling**: Graceful error handling with user-friendly messages
 - **Loading States**: Smooth loading indicators
 
-### Athletes Section Features
-- **Pinterest-Style Masonry Grid**: Visually rich cards with varied heights
-- **8+ Athlete Stories**: Including 4 Indian athletes (Abhinav Bindra, PV Sindhu, Anjum Moudgil, Neeraj Chopra)
-- **Filter & Search**: Filter by country (India/World) or search by name/sport
-- **Load More**: Infinite scroll-style pagination
-- **YouTube Videos**: Embedded videos for each athlete
-- **Practice Steps**: Beginner-friendly mental training techniques
-- **Source Citations**: Proper attribution for all content
 
 ### Material Design Features
 - Modern Material UI components throughout
@@ -45,7 +36,7 @@ A beautiful, production-ready web application built with Next.js and Material UI
 - **Animations**: Framer Motion
 - **Language**: TypeScript
 - **Styling**: Material UI theme system with custom tokens
-- **API**: Quotable.io for quotes, local JSON for athletes
+- **API**: Quotable.io for quotes
 
 ## 🚀 Getting Started
 
@@ -80,7 +71,6 @@ npm start
 ### Home Screen
 - View 13 inspirational category cards
 - Click any category to see quotes
-- Click "💪 Athletes & Mindset Stories" to browse athlete profiles
 - Use theme toggle, favorites, and settings in the navbar
 
 ### Quote Pages
@@ -89,17 +79,9 @@ npm start
 - Favorite quotes using heart icon
 - Share quotes via native share or clipboard
 
-### Athletes & Mindset Section
-- Browse Pinterest-style grid of athlete cards
-- Filter by country (India/World) or search
-- Click any card to read full story
-- Watch embedded YouTube videos
-- Learn practical mental training techniques
-- Save favorites and share stories
-
 ### Favorites Screen
 - Access via favorites icon in navbar (shows badge count)
-- View all saved quotes and athlete stories
+- View all saved quotes
 - Remove favorites or share them
 
 ### Settings Screen
@@ -126,62 +108,10 @@ The app includes a robust theming system with proper contrast:
 
 **Theme Fix Applied**: All buttons, icons, and interactive elements are now clearly visible in both light and dark modes.
 
-## 🏃 Athletes Section
-
-### Included Athletes
-
-**World Athletes:**
-- Novak Djokovic (Serbia) - Mental toughness
-- Serena Williams (USA) - Breaking barriers
-- Michael Jordan (USA) - Learning from failure
-- Simone Biles (USA) - Mental health priority
-- Lionel Messi (Argentina) - Perseverance
-- Kobe Bryant (USA) - Mamba mentality
-
-**Indian Athletes:**
-- **Abhinav Bindra** - "It's all in the mind" - Precision shooting mindset
-- **PV Sindhu** - Perseverance under pressure - Badminton mental strength
-- **Anjum Moudgil** - Mental precision and focus - Shooting techniques
-- **Neeraj Chopra** - Confidence and consistency - India's Olympic gold medalist
-
-### Adding New Athletes
-
-1. Edit `public/data/athletes.json`
-2. Add a new athlete object following this schema:
-   ```json
-   {
-     "slug": "athlete-slug",
-     "name": "Athlete Name",
-     "country": "Country",
-     "sport": "Sport",
-     "headline": "Catchy headline",
-     "excerpt": "Short excerpt",
-     "thumbnail": "/images/athletes/athlete.jpg",
-     "youtube": "https://www.youtube.com/embed/VIDEO_ID",
-     "youtubeId": "VIDEO_ID",
-     "story": "Full story text (300-600 words)",
-     "practice": [
-       "Step 1: Practice technique",
-       "Step 2: Another technique"
-     ],
-     "sources": [
-       {
-         "title": "Article title",
-         "url": "https://...",
-         "publisher": "Publisher name",
-         "date": "YYYY-MM-DD"
-       }
-     ]
-   }
-   ```
-3. Add athlete image to `/public/images/athletes/` (optional)
-4. Reload the app
-
 ## 💾 Data Storage
 
 All user data is stored in browser local storage:
 - Favorite quotes
-- Favorite athlete stories
 - Theme preference (light/dark)
 - Font size preference
 - Accent color
@@ -207,18 +137,12 @@ The app supports browser notifications for daily motivational quotes:
 ├── pages/
 │   ├── _app.tsx          # App wrapper with theme provider
 │   ├── index.tsx         # Main home page
-│   └── athletes/
-│       ├── index.tsx     # Athletes grid (Pinterest-style)
-│       └── [slug].tsx    # Individual athlete detail page
 ├── components/
 │   ├── QuoteCard.tsx     # Main quote display card
 │   ├── CategoryCard.tsx # Category grid card
 │   ├── CategoryPage.tsx  # Category quote display
 │   ├── FavoritesScreen.tsx # Favorites grid view
 │   ├── SettingsScreen.tsx  # Settings page
-│   ├── AthleteCard.tsx   # Original athlete card
-│   ├── AthleteCardPinterest.tsx # Pinterest-style athlete card
-│   ├── AthleteDetail.tsx # Athlete detail view
 │   └── Navbar.tsx       # Top navigation bar
 ├── lib/
 │   ├── utils.ts         # Quote API and utilities
@@ -230,7 +154,6 @@ The app supports browser notifications for daily motivational quotes:
 │   └── theme.ts         # Material UI theme configuration
 └── public/
     └── data/
-        ├── athletes.json      # Athlete stories data
         ├── quotes.json        # Quotes in flat format
         └── quotesByCategory.json # Quotes by category
 ```
@@ -246,13 +169,6 @@ Edit `theme/theme.ts` to customize:
 
 ### Adding Quote Sources
 Update `lib/utils.ts` to add new quote API sources or modify the fallback quotes array.
-
-### Modifying Athlete Data
-All athlete content is in `public/data/athletes.json`. Edit this file to:
-- Add new athletes
-- Update stories
-- Change YouTube video links
-- Modify practice steps
 
 ## 🐛 Error Handling
 
@@ -297,17 +213,6 @@ For questions or issues, please open an issue on the repository.
 ---
 
 ## 🎯 Recent Updates
-
-### Pinterest-Style Athletes Section
-- ✅ Masonry grid layout with varied card heights
-- ✅ Smooth hover animations (zoom, shadow)
-- ✅ Filter by country (India/World)
-- ✅ Search functionality
-- ✅ Load More pagination
-- ✅ 4 Indian athletes included
-- ✅ 4 World athletes included
-- ✅ YouTube video embeds
-- ✅ Practice steps for each athlete
 
 ### Theme Fixes
 - ✅ Light mode buttons now visible (dark icons/text)

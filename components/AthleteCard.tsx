@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Card,
   CardContent,
@@ -37,6 +37,11 @@ const AthleteCard: React.FC<AthleteCardProps> = ({
   onFavorite,
   isFavorite = false,
 }) => {
+  const [imageError, setImageError] = useState(false);
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+  const thumbnailSrc = athlete.thumbnail ? `${basePath}${athlete.thumbnail}` : '';
+  const hasImage = thumbnailSrc && !imageError;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -62,20 +67,53 @@ const AthleteCard: React.FC<AthleteCardProps> = ({
         role="article"
         aria-label={`${athlete.name} - ${athlete.headline}`}
       >
-        {/* Thumbnail Placeholder */}
         <Box
           sx={{
             height: 200,
-            background: `linear-gradient(135deg, #667eea 0%, #764ba2 100%)`,
+            position: 'relative',
+            overflow: 'hidden',
+            background: hasImage
+              ? undefined
+              : `linear-gradient(135deg, #667eea 0%, #764ba2 100%)`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            position: 'relative',
+            '&:hover img': {
+              transform: 'scale(1.08)',
+            },
           }}
         >
-          <Typography variant="h1" sx={{ fontSize: 80, opacity: 0.3 }}>
-            🏃
-          </Typography>
+          {hasImage ? (
+            <>
+              <CardMedia
+                component="img"
+                src={thumbnailSrc}
+                alt={`${athlete.name} portrait`}
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  transform: 'scale(1.02)',
+                  transition: 'transform 0.6s ease',
+                }}
+                onError={() => setImageError(true)}
+                loading="lazy"
+              />
+              <Box
+                sx={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(180deg, rgba(12, 16, 36, 0.1) 0%, rgba(8, 10, 24, 0.55) 100%)',
+                }}
+              />
+            </>
+          ) : (
+            <Typography variant="h1" sx={{ fontSize: 80, opacity: 0.3 }}>
+              🏃
+            </Typography>
+          )}
+
           <Box
             sx={{
               position: 'absolute',
@@ -94,7 +132,7 @@ const AthleteCard: React.FC<AthleteCardProps> = ({
               label={athlete.name.split(' ')[0]}
               size="small"
               sx={{
-                backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                backgroundColor: 'rgba(255, 255, 255, 0.92)',
                 '&:hover': { backgroundColor: 'rgba(255, 255, 255, 1)' },
               }}
             />
