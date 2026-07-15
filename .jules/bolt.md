@@ -1,0 +1,3 @@
+## 2024-07-15 - React State & Static JSON Optimization
+**Learning:** Using `useState(getStorageData())` where `getStorageData()` performs synchronous `localStorage.getItem` and `JSON.parse` causes expensive operations on EVERY render, even though the initial state is only used once. Also, fetching static local JSON files (`/data/quotesByCategory.json`) repeatedly across category switches creates unnecessary network overhead.
+**Action:** Always use lazy initialization `useState(() => getStorageData())` for state that requires expensive reads/parsing. Implement simple in-memory caching for static JSON data that doesn't change during the session.
