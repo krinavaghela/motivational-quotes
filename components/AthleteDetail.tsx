@@ -54,6 +54,19 @@ interface AthleteDetailProps {
   isFavorite: boolean;
 }
 
+// Security: Sanitize URLs to prevent XSS via javascript: or data: URIs
+const sanitizeUrl = (url: string) => {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return url;
+    }
+  } catch (e) {
+    // Handle invalid or relative URLs by returning a safe fallback
+  }
+  return '#';
+};
+
 const AthleteDetail: React.FC<AthleteDetailProps> = ({
   athlete,
   onBack,
@@ -248,7 +261,7 @@ const AthleteDetail: React.FC<AthleteDetailProps> = ({
                 <ListItemText
                   primary={
                     <Link
-                      href={source.url}
+                      href={sanitizeUrl(source.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       color="primary"
