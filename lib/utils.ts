@@ -104,6 +104,9 @@ const isRecent = (quoteId: string): boolean => {
 
 // Fetch quote from a specific API source
 const fetchFromSource = async (source: QuoteSource, attempt: number = 0): Promise<Quote | null> => {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
+
   try {
     let response: Response;
     let data: any;
@@ -111,7 +114,7 @@ const fetchFromSource = async (source: QuoteSource, attempt: number = 0): Promis
     if (source.name === 'typefit') {
       // Type.fit returns all quotes at once - cache them
       if (!typefitQuotesCache) {
-        response = await fetch(source.url());
+        response = await fetch(source.url(), { signal: controller.signal });
         typefitQuotesCache = await response.json();
       }
       const allQuotes = typefitQuotesCache ?? [];
@@ -122,7 +125,7 @@ const fetchFromSource = async (source: QuoteSource, attempt: number = 0): Promis
       data = source.transform(allQuotes, randomIndex);
       return data;
     } else if (source.name === 'zenquotes') {
-      response = await fetch(source.url());
+      response = await fetch(source.url(), { signal: controller.signal });
       const jsonData = await response.json();
       data = source.transform(jsonData);
       return data;
@@ -130,13 +133,15 @@ const fetchFromSource = async (source: QuoteSource, attempt: number = 0): Promis
       // Quotable.io - randomly select tags for variety
       const tagSet = source.tags[Math.floor(Math.random() * source.tags.length)];
       const url = source.url(tagSet);
-      response = await fetch(url);
+      response = await fetch(url, { signal: controller.signal });
       data = await response.json();
       return source.transform(data);
     }
   } catch (error) {
     console.error(`Error fetching from ${source.name}:`, error);
     return null;
+  } finally {
+    clearTimeout(timeoutId);
   }
 };
 
