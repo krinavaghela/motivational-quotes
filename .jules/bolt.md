@@ -1,0 +1,3 @@
+## 2024-07-17 - Prevent synchronous storage reads in component state initialization
+**Learning:** Found a specific anti-pattern in `pages/index.tsx` where `useState(getStorageData().theme)` was used. This causes the expensive `localStorage` read and `JSON.parse` to be executed on *every single render* of the component, even though React only uses the value for the initial render.
+**Action:** Always use lazy initialization `useState(() => getStorageData().theme)` when reading from local storage or performing expensive synchronous operations to set initial state. This ensures the operation only runs once when the component mounts.

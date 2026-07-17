@@ -30,15 +30,16 @@ export default function Home() {
   const router = useRouter();
   const [currentScreen, setCurrentScreen] = useState<Screen>('home');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
-  const [favorites, setFavorites] = useState(getFavorites());
+  // ⚡ BOLT OPTIMIZATION: Use lazy initialization to prevent expensive localStorage reads on every render
+  const [favorites, setFavorites] = useState(() => getFavorites());
   const [themeMode, setThemeMode] = useState<'light' | 'dark'>(
-    getStorageData().theme
+    () => getStorageData().theme
   );
   const [notificationsEnabled, setNotificationsEnabled] = useState(
-    getStorageData().notificationsEnabled
+    () => getStorageData().notificationsEnabled
   );
   const [notificationTime, setNotificationTime] = useState(
-    getStorageData().notificationTime
+    () => getStorageData().notificationTime
   );
   const [showSaveMessage, setShowSaveMessage] = useState(false);
 
