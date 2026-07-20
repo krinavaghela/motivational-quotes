@@ -1,0 +1,3 @@
+## 2024-05-24 - Caching static JSON fetches in Next.js
+**Learning:** In a statically exported Next.js app (using `next export`), fetching static JSON files repeatedly (e.g. `quotesByCategory.json` when navigating categories) causes unnecessary network overhead. Since the data never changes on the client, it should be cached globally after the first fetch. The cache logic must also account for concurrent fetch requests using a shared promise, avoiding race conditions.
+**Action:** When fetching static data client-side in a Next.js static export, implement a singleton cache and a promise-tracker to prevent duplicate fetches.
