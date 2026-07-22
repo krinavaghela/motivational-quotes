@@ -1,4 +1,5 @@
 import React, { useEffect, useState, createContext, useContext } from 'react';
+import Head from 'next/head';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import type { AppProps } from 'next/app';
 import { lightTheme, darkTheme } from '@/theme/theme';
@@ -64,6 +65,18 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
+      <Head>
+        {/*
+          Security Enhancement: Add Content Security Policy for static export.
+          - 'unsafe-inline' style-src is required for Material UI (MUI).
+          - 'unsafe-eval' script-src is used by Next.js in development.
+          - 'unsafe-inline' script-src is required for Next.js hydration in static exports.
+        */}
+        <meta
+          httpEquiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:"
+        />
+      </Head>
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <Component {...pageProps} />
