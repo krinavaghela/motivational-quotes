@@ -1,4 +1,5 @@
 import React, { useEffect, useState, createContext, useContext } from 'react';
+import Head from 'next/head';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import type { AppProps } from 'next/app';
 import { lightTheme, darkTheme } from '@/theme/theme';
@@ -66,6 +67,21 @@ export default function App({ Component, pageProps }: AppProps) {
     <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
+        <Head>
+          {/*
+            Security Enhancement: Content Security Policy (CSP)
+            Because this is a Next.js static export project, we cannot use next.config.js for headers.
+            Therefore, we implement the CSP here using a <meta> tag.
+            Required permissions:
+            - script-src 'unsafe-inline' 'unsafe-eval': Required for Next.js hydration without nonces, and dev mode.
+            - style-src 'unsafe-inline': Required by Material UI (MUI) for injected styles.
+            - connect-src 'self' https:: Allows fetching external quotes APIs.
+          */}
+          <meta
+            httpEquiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data: https:; font-src 'self' data:;"
+          />
+        </Head>
         <Component {...pageProps} />
       </ThemeProvider>
     </ThemeContext.Provider>
