@@ -8,12 +8,21 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+// ⚡ Bolt Optimization: In-memory singleton cache and shared promise tracker
+// Prevents redundant network requests for static JSON data across component remounts and concurrent calls
+let quotesCache: Record<string, CategoryQuote[]> | null = null;
+let quotesFetchPromise: Promise<Record<string, CategoryQuote[]>> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
+    if (!quotesCache) {
+      if (!quotesFetchPromise) {
+        quotesFetchPromise = fetch(`${basePath}/data/quotesByCategory.json`).then(res => res.json());
+      }
+      quotesCache = await quotesFetchPromise;
+    }
     
-    const categoryQuotes = data[category] || [];
+    const categoryQuotes = quotesCache![category] || [];
     
     return categoryQuotes.map((q: CategoryQuote) => ({
       _id: q.id,
@@ -23,6 +32,9 @@ export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> 
     }));
   } catch (error) {
     console.error('Error fetching category quotes:', error);
+    // Reset cache state on error so it can be retried
+    quotesCache = null;
+    quotesFetchPromise = null;
     return [];
   }
 };
