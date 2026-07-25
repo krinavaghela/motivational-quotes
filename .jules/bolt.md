@@ -1,0 +1,3 @@
+## 2024-05-15 - [Cache Static Data Fetches on Client]
+**Learning:** The application fetches static JSON data (`quotesByCategory.json`) directly over network requests in multiple places using `fetchQuotesByCategory`. Each time this function is called on the client, it resulted in a redundant network request. By caching the fetch response in memory, we optimize data fetching and reduce overall network activity.
+**Action:** Implemented an in-memory singleton cache and a shared promise tracker for static JSON files retrieved from `/data/` to prevent redundant fetches and handle concurrent fetch requests gracefully without duplicating network calls.
