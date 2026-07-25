@@ -154,6 +154,7 @@ export default function Home() {
                 color="inherit"
                 sx={{ mr: 1 }}
                 title={themeMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                aria-label={themeMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               >
                 {themeMode === 'light' ? <Brightness4 /> : <Brightness7 />}
               </IconButton>
@@ -162,6 +163,7 @@ export default function Home() {
             <IconButton
               color="inherit"
               onClick={() => navigateTo('favorites')}
+              aria-label="View favorites"
               sx={{
                 mr: 1,
                 backgroundColor: theme.palette.mode === 'light' ? 'rgba(255,255,255,0.9)' : 'transparent',
@@ -177,6 +179,7 @@ export default function Home() {
             <IconButton
               color="inherit"
               onClick={() => navigateTo('settings')}
+              aria-label="Settings"
               sx={{
                 backgroundColor: theme.palette.mode === 'light' ? 'rgba(255,255,255,0.9)' : 'transparent',
                 boxShadow: theme.palette.mode === 'light' ? '0 10px 20px rgba(108,99,255,0.18)' : 'none',
