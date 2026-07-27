@@ -8,11 +8,29 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+let quotesCache: Record<string, CategoryQuote[]> | null = null;
+let fetchPromise: Promise<Record<string, CategoryQuote[]>> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
+    if (!quotesCache) {
+      if (!fetchPromise) {
+        fetchPromise = fetch(`${basePath}/data/quotesByCategory.json`)
+          .then((response) => response.json())
+          .then((data) => {
+            quotesCache = data;
+            return data;
+          })
+          .catch((error) => {
+            // Reset fetch promise so subsequent calls retry
+            fetchPromise = null;
+            throw error;
+          });
+      }
+      await fetchPromise;
+    }
     
+    const data = quotesCache || {};
     const categoryQuotes = data[category] || [];
     
     return categoryQuotes.map((q: CategoryQuote) => ({
@@ -31,5 +49,3 @@ export const getRandomQuote = (quotes: Quote[]): Quote | null => {
   if (quotes.length === 0) return null;
   return quotes[Math.floor(Math.random() * quotes.length)];
 };
-
-
