@@ -1,5 +1,6 @@
 import React, { useEffect, useState, createContext, useContext } from 'react';
 import { ThemeProvider, CssBaseline } from '@mui/material';
+import Head from 'next/head';
 import type { AppProps } from 'next/app';
 import { lightTheme, darkTheme } from '@/theme/theme';
 import { getStorageData } from '@/lib/storage';
@@ -64,6 +65,14 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
+      <Head>
+        {/* Security headers for Next.js static export using meta tags.
+            Next.js static export doesn't support next.config.js headers.
+            MUI requires 'unsafe-inline' for styles. Next.js hydration requires 'unsafe-inline' and 'unsafe-eval' for scripts.
+            connect-src https: is required for fetching quotes from external APIs.
+            Note: frame-ancestors is intentionally omitted as it is ignored in meta tags. */}
+        <meta httpEquiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+      </Head>
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <Component {...pageProps} />
