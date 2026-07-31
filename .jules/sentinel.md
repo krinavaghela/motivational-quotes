@@ -1,0 +1,3 @@
+## 2025-02-12 - Adding CSP to Statically Exported Next.js Applications
+**Learning:** The Next.js native `headers()` configuration in `next.config.js` is not supported for statically exported apps (`next export`). Therefore, standard HTTP response headers cannot be used to implement security headers like Content Security Policy (CSP).
+**Action:** Used a `<meta httpEquiv="Content-Security-Policy">` tag inside the `next/head` component (`<Head>`) within `pages/_app.tsx` as a functional alternative to enforce CSP on static exports. MUI requires `unsafe-inline` for styles, Next.js static export requires `unsafe-inline` for scripts, and `https:` connection strings are necessary for assets and APIs.
