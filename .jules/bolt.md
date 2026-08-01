@@ -1,0 +1,3 @@
+## 2025-02-18 - Client-Side Caching for Static JSON Fetches
+**Learning:** For Next.js static exports where client-side data is fetched from static JSON files (e.g., `public/data/quotesByCategory.json`), multiple components might concurrently request the same static file, causing redundant network calls. Standard fetching doesn't share state between these calls.
+**Action:** Use an in-memory singleton cache coupled with a shared promise tracker. This allows concurrent calls to await the same in-progress fetch. Ensure rejected promises clear the tracker (`fetchPromise = null`) so subsequent attempts can retry rather than being permanently blocked by a cached failure.
