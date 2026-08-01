@@ -1,0 +1,4 @@
+## 2024-05-15 - Content Security Policy in Next.js Static Export
+**Vulnerability:** Missing Content Security Policy (CSP) headers, increasing the risk of Cross-Site Scripting (XSS) and data injection attacks.
+**Learning:** Next.js static exports (`next export`) do not support native `headers()` configurations in `next.config.js`. Implementing CSP in static exports requires using a `<meta httpEquiv="Content-Security-Policy">` tag inside `<Head>` in `pages/_app.tsx`. Additionally, MUI requires 'unsafe-inline' for styles, and Next.js requires 'unsafe-inline' and 'unsafe-eval' for scripts in static environments.
+**Prevention:** Always ensure CSP is applied using meta tags for static export projects, appropriately configuring `style-src` for UI libraries like MUI and `script-src` for Next.js hydration constraints.
