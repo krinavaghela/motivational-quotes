@@ -8,11 +8,22 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+// Singleton cache and promise tracker to prevent redundant network requests
+let quotesCachePromise: Promise<Record<string, CategoryQuote[]>> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
-    
+    if (!quotesCachePromise) {
+      quotesCachePromise = fetch(`${basePath}/data/quotesByCategory.json`)
+        .then((response) => response.json())
+        .catch((error) => {
+          // Clear the tracker on failure so it can be retried later
+          quotesCachePromise = null;
+          throw error;
+        });
+    }
+
+    const data = await quotesCachePromise;
     const categoryQuotes = data[category] || [];
     
     return categoryQuotes.map((q: CategoryQuote) => ({
