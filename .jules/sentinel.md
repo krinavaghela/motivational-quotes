@@ -1,0 +1,4 @@
+## 2025-02-21 - Added CSP header via meta tag
+**Vulnerability:** Next.js static exports (`next export`) do not support Next.js native `headers()` configurations in `next.config.js`. This results in the app being exported without security headers like Content Security Policy, making the application more susceptible to XSS.
+**Learning:** In Next.js static export scenarios, we have to inject security headers using a `<meta httpEquiv="Content-Security-Policy">` tag in `pages/_app.tsx` since `next.config.js` headers don't apply. However, Next.js static export requires `unsafe-inline` for hydration because nonces cannot be generated statically, and development requires `unsafe-eval`.
+**Prevention:** Remember that when building statically exported Next.js apps, traditional `next.config.js` headers won't work, and we must rely on `<meta>` tags. The `script-src` and `style-src` must include `unsafe-inline` for Next.js to function correctly.
