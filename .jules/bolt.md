@@ -1,0 +1,3 @@
+## 2025-02-09 - Fetching Optimization with Promise Tracker
+**Learning:** Concurrent data fetches that aren't using a central Promise Tracker (or caching) will invoke multiple redundant network requests. In our environment, concurrent `fetchQuotesByCategory` requests read the exact same `quotesByCategory.json`.
+**Action:** When a method fetches static JSON from a shared endpoint (e.g. `public/data/`), wrap the fetch call with an in-memory Promise tracker variable so all concurrent requests wait on the same network call. Additionally, on fetch error, reset the Promise to null so subsequent attempts can try again instead of caching a rejection permanently.
