@@ -1,6 +1,7 @@
 import React, { useEffect, useState, createContext, useContext } from 'react';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import type { AppProps } from 'next/app';
+import Head from 'next/head';
 import { lightTheme, darkTheme } from '@/theme/theme';
 import { getStorageData } from '@/lib/storage';
 
@@ -65,6 +66,17 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
       <ThemeProvider theme={theme}>
+        <Head>
+          {/*
+            SECURITY: Content Security Policy (CSP)
+            Mitigates Cross-Site Scripting (XSS) and data injection attacks.
+            Implemented via meta tag due to Next.js static export limitations.
+          */}
+          <meta
+            httpEquiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; media-src 'self' https:; font-src 'self' data:;"
+          />
+        </Head>
         <CssBaseline />
         <Component {...pageProps} />
       </ThemeProvider>
