@@ -50,7 +50,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({
     <Container maxWidth="md" sx={{ py: 4 }}>
       {/* Header */}
       <Box sx={{ mb: 4, display: 'flex', alignItems: 'center', gap: 2 }}>
-        <IconButton onClick={onBack} color="primary" size="large">
+        <IconButton onClick={onBack} color="primary" size="large" aria-label="Back">
           <ArrowBack />
         </IconButton>
         <Typography variant="h4" component="h1" sx={{ fontWeight: 600 }}>
