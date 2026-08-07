@@ -1,0 +1,3 @@
+## 2024-03-20 - Missing ARIA Labels on IconButtons
+**Learning:** Found several MUI `IconButton` components across the application that lack `aria-label` attributes. Even if some have `title`, screen readers specifically look for `aria-label` or `aria-labelledby`. Memory states: "MUI `IconButton` components in this application frequently lack `aria-label` attributes. When adding or modifying icon-only buttons, always explicitly add an `aria-label` to ensure screen reader accessibility, even if a 'title' (tooltip) attribute is already present."
+**Action:** When implementing new features or reviewing existing code, make sure all `IconButton` components have descriptive `aria-label`s, especially those that map lists of items (e.g., favorite quotes).
