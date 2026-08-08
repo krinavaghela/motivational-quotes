@@ -8,11 +8,22 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+// Shared promise tracker for caching the static JSON fetch.
+// This prevents redundant network requests and handles concurrent fetch calls.
+let quotesDataPromise: Promise<any> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
-    
+    if (!quotesDataPromise) {
+      quotesDataPromise = fetch(`${basePath}/data/quotesByCategory.json`)
+        .then((response) => response.json())
+        .catch((error) => {
+          quotesDataPromise = null; // Clear rejected promise so future calls can retry
+          throw error;
+        });
+    }
+
+    const data = await quotesDataPromise;
     const categoryQuotes = data[category] || [];
     
     return categoryQuotes.map((q: CategoryQuote) => ({
