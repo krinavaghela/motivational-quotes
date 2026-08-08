@@ -1,5 +1,6 @@
 import React, { useEffect, useState, createContext, useContext } from 'react';
 import { ThemeProvider, CssBaseline } from '@mui/material';
+import Head from 'next/head';
 import type { AppProps } from 'next/app';
 import { lightTheme, darkTheme } from '@/theme/theme';
 import { getStorageData } from '@/lib/storage';
@@ -62,8 +63,16 @@ export default function App({ Component, pageProps }: AppProps) {
 
   const theme = themeMode === 'dark' ? darkTheme : lightTheme;
 
+  // Security Note: Next.js static exports require 'unsafe-inline' for hydration and
+  // MUI requires 'unsafe-inline' for styles. 'https:' is allowed for APIs and external media.
+  const csp = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; media-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;";
+
   return (
     <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
+      <Head>
+        <meta httpEquiv="Content-Security-Policy" content={csp} />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+      </Head>
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <Component {...pageProps} />
