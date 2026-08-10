@@ -54,7 +54,7 @@ const FavoritesScreen: React.FC<FavoritesScreenProps> = ({
     <Container maxWidth="lg" sx={{ py: 4 }}>
       {/* Header */}
       <Box sx={{ mb: 4, display: 'flex', alignItems: 'center', gap: 2 }}>
-        <IconButton onClick={onBack} color="primary" size="large">
+        <IconButton onClick={onBack} color="primary" size="large" aria-label="Go back">
           <ArrowBack />
         </IconButton>
         <Typography variant="h4" component="h1" sx={{ fontWeight: 600 }}>
@@ -149,6 +149,7 @@ const FavoritesScreen: React.FC<FavoritesScreenProps> = ({
                         size="small"
                         onClick={() => handleShare(quote)}
                         color="primary"
+                        aria-label={`Share quote by ${quote.author}`}
                       >
                         <Share fontSize="small" />
                       </IconButton>
@@ -156,6 +157,7 @@ const FavoritesScreen: React.FC<FavoritesScreenProps> = ({
                         size="small"
                         onClick={() => onRemove(quote._id)}
                         color="error"
+                        aria-label={`Remove quote by ${quote.author}`}
                       >
                         <Delete fontSize="small" />
                       </IconButton>
