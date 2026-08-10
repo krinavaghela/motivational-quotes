@@ -8,12 +8,29 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+// ⚡ Bolt: Cache static JSON fetch to prevent redundant network requests when navigating between categories
+let cachedQuotesByCategory: Record<string, CategoryQuote[]> | null = null;
+let fetchPromise: Promise<Record<string, CategoryQuote[]>> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
+    if (!cachedQuotesByCategory) {
+      if (!fetchPromise) {
+        fetchPromise = fetch(`${basePath}/data/quotesByCategory.json`)
+          .then(res => res.json())
+          .then(data => {
+            cachedQuotesByCategory = data;
+            return data;
+          })
+          .catch(error => {
+            fetchPromise = null;
+            throw error;
+          });
+      }
+      await fetchPromise;
+    }
     
-    const categoryQuotes = data[category] || [];
+    const categoryQuotes = cachedQuotesByCategory?.[category] || [];
     
     return categoryQuotes.map((q: CategoryQuote) => ({
       _id: q.id,

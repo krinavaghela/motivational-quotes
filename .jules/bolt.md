@@ -1,0 +1,3 @@
+## 2025-02-28 - Caching Static JSON Fetches with Promise Tracking
+**Learning:** Client-side navigation triggers repetitive fetches for static JSON files (like `quotesByCategory.json`). Simply caching the data isn't enough; concurrent requests triggered by rapid component unmounting/remounting can cause multiple parallel network requests for the same static data before the first fetch completes.
+**Action:** Implement an in-memory singleton cache coupled with a shared promise tracker. This guarantees that only one network request is made, and all concurrent or subsequent callers await the same initial promise resolution, significantly improving performance and saving bandwidth. Always ensure to clear the promise on failure (`fetchPromise = null`) so it can be retried.
