@@ -1,6 +1,7 @@
 import React, { useEffect, useState, createContext, useContext } from 'react';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import type { AppProps } from 'next/app';
+import Head from 'next/head';
 import { lightTheme, darkTheme } from '@/theme/theme';
 import { getStorageData } from '@/lib/storage';
 
@@ -62,10 +63,19 @@ export default function App({ Component, pageProps }: AppProps) {
 
   const theme = themeMode === 'dark' ? darkTheme : lightTheme;
 
+  // Conditionally exclude 'unsafe-eval' from CSP in production
+  const cspString = process.env.NODE_ENV === 'production'
+    ? "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' https:; media-src 'self' https:;"
+    : "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' https:; media-src 'self' https:;";
+
   return (
     <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
+        <Head>
+          {/* Security header: Content Security Policy */}
+          <meta httpEquiv="Content-Security-Policy" content={cspString} />
+        </Head>
         <Component {...pageProps} />
       </ThemeProvider>
     </ThemeContext.Provider>
