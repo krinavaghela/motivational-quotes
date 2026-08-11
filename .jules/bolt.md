@@ -1,0 +1,3 @@
+## 2024-05-19 - Cache category quotes data with promise tracker
+**Learning:** When multiple components try to fetch the same static JSON data (like `quotesByCategory.json`) concurrently on mount, they can trigger redundant network requests before the first request populates the cache.
+**Action:** Implement an in-memory singleton cache with a shared promise tracker (`fetchPromise`). This ensures all concurrent callers wait for the same initial fetch to complete, drastically reducing network overhead. Always ensure to clear the rejected promise (`fetchPromise = null` in the `.catch` block) so subsequent calls can retry the fetch instead of permanently caching the failure.
