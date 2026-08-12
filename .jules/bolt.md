@@ -1,0 +1,3 @@
+## 2024-05-24 - Network Request Caching with Promise Tracker
+**Learning:** When multiple components request the same static JSON file concurrently (like fetching categories on mount), it triggers multiple duplicate network requests. Simple caching using just a variable doesn't prevent this race condition since the first request hasn't resolved before the others start.
+**Action:** Use a shared promise tracker variable in addition to the data cache. Re-use the existing promise if a fetch is already in flight, and make sure to clear the promise (`fetchPromise = null`) on `.catch` so failures aren't permanently cached.
