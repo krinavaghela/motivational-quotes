@@ -8,11 +8,32 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+// ⚡ Bolt Optimization: Prevent redundant network requests for static quotes data.
+// This in-memory cache and promise tracker ensure that concurrent and subsequent
+// requests for category quotes reuse the same fetch promise and cached data,
+// significantly reducing network overhead and improving load times.
+let cachedQuotesData: any = null;
+let fetchPromise: Promise<any> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
+    if (!cachedQuotesData) {
+      if (!fetchPromise) {
+        fetchPromise = fetch(`${basePath}/data/quotesByCategory.json`)
+          .then(res => res.json())
+          .then(data => {
+            cachedQuotesData = data;
+            return data;
+          })
+          .catch(err => {
+            fetchPromise = null;
+            throw err;
+          });
+      }
+      await fetchPromise;
+    }
     
+    const data = cachedQuotesData;
     const categoryQuotes = data[category] || [];
     
     return categoryQuotes.map((q: CategoryQuote) => ({
