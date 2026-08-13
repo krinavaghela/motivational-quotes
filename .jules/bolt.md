@@ -1,0 +1,3 @@
+## 2024-05-24 - Network Request Caching Pattern
+**Learning:** The application serves its core static data (like quotes and athletes) via JSON files over network requests. However, client-side data fetching for these static JSON files often results in redundant network requests due to the lack of caching.
+**Action:** Client-side data fetching for static JSON files (e.g., from `public/data/`) should utilize an in-memory singleton cache with a shared promise tracker to prevent redundant network requests and handle concurrent fetches. When implementing promise trackers for caching network requests, ensure rejected promises are cleared (e.g., `fetchPromise = null` in the `.catch` block) so subsequent calls can retry the fetch instead of permanently caching the failure.
