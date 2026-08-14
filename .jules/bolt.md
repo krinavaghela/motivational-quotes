@@ -1,0 +1,3 @@
+## 2024-05-15 - Cache static quotes JSON fetch to improve performance
+**Learning:** Client-side data fetching for static JSON files (e.g., from `public/data/`) should utilize an in-memory singleton cache with a shared promise tracker to prevent redundant network requests and handle concurrent fetches. Without the promise tracker, concurrent components rendering at the same time could trigger duplicate network requests before the cache is populated.
+**Action:** When implementing promise trackers for caching network requests, ensure rejected promises are cleared (e.g., `fetchPromise = null` in the `.catch` block) so subsequent calls can retry the fetch instead of permanently caching the failure.
