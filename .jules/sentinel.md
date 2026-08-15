@@ -1,0 +1,4 @@
+## 2024-05-18 - Added CSP Meta Tag for Static Export
+**Vulnerability:** Missing Content Security Policy (CSP) in Next.js static export. Next.js does not support headers in `next.config.js` when using `next export`.
+**Learning:** Next.js static exports require using `<meta httpEquiv="Content-Security-Policy">` in `pages/_app.tsx` rather than HTTP response headers configured via `next.config.js`. MUI needs `unsafe-inline` for `style-src` and Next.js needs `unsafe-inline` for hydration in `script-src`, but `unsafe-eval` should only be allowed conditionally in development (`process.env.NODE_ENV === 'development'`). `frame-src` and `media-src` require `https:` to support embedded YouTube/audio content as seen in other components.
+**Prevention:** For Next.js statically exported apps, always apply CSP using meta tags in `pages/_app.tsx` `<Head>` and ensure environment-specific constraints are used for directives like `unsafe-eval`.
