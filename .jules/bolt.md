@@ -1,0 +1,4 @@
+## 2025-05-18 - Caching Network Requests
+
+**Learning:** Static JSON files fetched on the frontend (like `quotesByCategory.json`) can cause redundant network requests if fetched multiple times, especially in rapidly changing views or concurrent component rendering. In this codebase, the absence of a request cache allows multiple components to trigger identical fetches simultaneously.
+**Action:** Always wrap client-side static data fetching (e.g., JSON files from `public/data/`) with an in-memory singleton cache and a promise tracker. This allows concurrent fetches to await the same initial promise, avoiding O(N) network requests. Always ensure rejected promises are cleared (`fetchPromise = null` in `.catch`) so subsequent calls can successfully retry instead of permanently caching the failure.
