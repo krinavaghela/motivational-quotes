@@ -1,0 +1,3 @@
+## 2024-05-24 - Add ARIA Labels to IconButtons
+**Learning:** In this application, MUI `IconButton` components frequently omit `aria-label`s, particularly relying only on visual icons or `title` attributes. Dynamic elements like list items (e.g. quote shares or deletes) need dynamic labels (like using string interpolation `${quote.author}`) for proper context for screen readers.
+**Action:** When adding or modifying icon-only buttons, always check for and explicitly add an `aria-label` to ensure screen reader accessibility, even if a 'title' (tooltip) attribute is already present. Use dynamic values in lists to give specific context to the user.
