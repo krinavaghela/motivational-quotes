@@ -8,10 +8,22 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+// ⚡ Bolt: Cache the promise of the JSON fetch to prevent redundant network requests
+// for the large monolithic quotesByCategory.json file across multiple category fetches.
+let quotesCachePromise: Promise<any> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
+    if (!quotesCachePromise) {
+      quotesCachePromise = fetch(`${basePath}/data/quotesByCategory.json`)
+        .then(response => response.json())
+        .catch(error => {
+          quotesCachePromise = null; // Clear cache on error to allow retries
+          throw error;
+        });
+    }
+
+    const data = await quotesCachePromise;
     
     const categoryQuotes = data[category] || [];
     
