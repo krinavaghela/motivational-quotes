@@ -1,0 +1,3 @@
+## 2026-08-20 - Contextual ARIA labels in mapped lists
+**Learning:** When rendering lists of interactive elements (like favorited quotes), generic ARIA labels like "Share" or "Remove" are insufficient for screen reader users as they lack context about which specific item the action applies to.
+**Action:** Leverage dynamic string interpolation in `aria-label` attributes (e.g., incorporating the author or item name like `Share quote by ${quote.author}`) to provide precise contextual descriptions for screen readers within mapped lists.
