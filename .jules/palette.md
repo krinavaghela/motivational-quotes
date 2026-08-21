@@ -1,0 +1,3 @@
+## 2026-08-21 - Added Contextual ARIA Labels to Interactive List Elements
+**Learning:** When adding `aria-label` attributes to interactive elements within mapped lists (like quotes or specific records), relying on generic labels like 'Share' or 'Delete' provides insufficient context for screen reader users navigating out of context.
+**Action:** Leverage dynamic string interpolation (e.g., incorporating the author or item name, such as `aria-label={\`Share quote by ${quote.author}\`}`) to provide unique, contextual descriptions for screen readers for every interactive element within a list.
