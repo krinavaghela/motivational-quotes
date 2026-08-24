@@ -8,12 +8,32 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+// ⚡ Bolt: Cache static JSON data fetch
+// Prevents redundant network requests and concurrent fetching issues (thundering herd problem).
+// Reduces network overhead by keeping static data in an in-memory singleton cache.
+let quotesCache: Record<string, CategoryQuote[]> | null = null;
+let fetchPromise: Promise<Record<string, CategoryQuote[]>> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
+    if (!quotesCache) {
+      if (!fetchPromise) {
+        fetchPromise = fetch(`${basePath}/data/quotesByCategory.json`)
+          .then((res) => res.json())
+          .then((data) => {
+            quotesCache = data;
+            fetchPromise = null;
+            return data;
+          })
+          .catch((error) => {
+            fetchPromise = null;
+            throw error;
+          });
+      }
+      await fetchPromise;
+    }
     
-    const categoryQuotes = data[category] || [];
+    const categoryQuotes = quotesCache?.[category] || [];
     
     return categoryQuotes.map((q: CategoryQuote) => ({
       _id: q.id,
