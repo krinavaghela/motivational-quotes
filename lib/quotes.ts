@@ -8,11 +8,25 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+let quotesDataCache: Record<string, CategoryQuote[]> | null = null;
+let quotesFetchPromise: Promise<Record<string, CategoryQuote[]>> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
+    if (!quotesDataCache) {
+      if (!quotesFetchPromise) {
+        quotesFetchPromise = fetch(`${basePath}/data/quotesByCategory.json`)
+          .then(res => res.json())
+          .catch(err => {
+            quotesFetchPromise = null;
+            throw err;
+          });
+      }
+      quotesDataCache = await quotesFetchPromise;
+    }
     
+    // Type guard to ensure data is not null since TS cannot track across async boundaries
+    const data = quotesDataCache!;
     const categoryQuotes = data[category] || [];
     
     return categoryQuotes.map((q: CategoryQuote) => ({
