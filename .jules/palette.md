@@ -1,0 +1,3 @@
+## 2026-08-27 - Icon-only Buttons Need Tooltips and Contextual ARIA Labels
+**Learning:** Icon-only buttons (like share, delete, etc.) inside mapped lists in this Next.js/MUI app can be ambiguous for sighted users and inaccessible to screen readers without descriptive labels. Using static `aria-label`s on mapped items (like "Delete") isn't enough; they need context (like "Delete quote by [Author]").
+**Action:** Always wrap icon-only buttons in `Tooltip`s for visual clarity, and add dynamic string interpolation to `aria-label` attributes to provide specific context for screen reader users when those buttons are part of a repeated list or mapped component.
