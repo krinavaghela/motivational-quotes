@@ -8,12 +8,29 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+// ⚡ Bolt Performance Optimization: In-memory singleton cache with promise tracking.
+// Prevents redundant network requests for static JSON data and handles concurrent fetches.
+let quotesCache: Record<string, CategoryQuote[]> | null = null;
+let fetchPromise: Promise<Record<string, CategoryQuote[]>> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
+    if (!quotesCache) {
+      if (!fetchPromise) {
+        fetchPromise = fetch(`${basePath}/data/quotesByCategory.json`)
+          .then(res => res.json())
+          .catch(err => {
+            fetchPromise = null;
+            throw err;
+          });
+      }
+      quotesCache = await fetchPromise;
+    }
     
-    const categoryQuotes = data[category] || [];
+    // Type guard after awaiting to satisfy TypeScript
+    if (!quotesCache) return [];
+
+    const categoryQuotes = quotesCache[category] || [];
     
     return categoryQuotes.map((q: CategoryQuote) => ({
       _id: q.id,
