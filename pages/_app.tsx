@@ -1,6 +1,7 @@
 import React, { useEffect, useState, createContext, useContext } from 'react';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import type { AppProps } from 'next/app';
+import Head from 'next/head';
 import { lightTheme, darkTheme } from '@/theme/theme';
 import { getStorageData } from '@/lib/storage';
 
@@ -55,19 +56,30 @@ export default function App({ Component, pageProps }: AppProps) {
     };
   }, [mounted]);
 
-  // Prevent hydration mismatch
-  if (!mounted) {
-    return null;
-  }
-
   const theme = themeMode === 'dark' ? darkTheme : lightTheme;
+
+  const csp = `
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' ${process.env.NODE_ENV === 'development' ? "'unsafe-eval'" : ""};
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data: https:;
+    font-src 'self' data:;
+    connect-src 'self' https:;
+    media-src 'self' https:;
+    frame-src 'self' https:;
+  `.replace(/\n/g, '').replace(/\s+/g, ' ').trim();
 
   return (
     <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <Component {...pageProps} />
-      </ThemeProvider>
+      <Head>
+        <meta httpEquiv="Content-Security-Policy" content={csp} />
+      </Head>
+      {mounted && (
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
+          <Component {...pageProps} />
+        </ThemeProvider>
+      )}
     </ThemeContext.Provider>
   );
 }
