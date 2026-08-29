@@ -1,0 +1,3 @@
+## 2026-08-29 - Cache static JSON fetch
+**Learning:** Caching static JSON fetches and using a promise tracker prevents race conditions and redundant network requests when components mount concurrently.
+**Action:** Implement a module-level variable for both the resolved data and the in-flight Promise. Clear the Promise on rejection to allow retries. Always use a non-null assertion or type guard after awaiting the promise.
