@@ -1,0 +1,4 @@
+## 2026-08-30 - Content Security Policy (CSP) in Next.js Static Exports
+**Vulnerability:** Missing Content Security Policy (CSP) header, leaving the application vulnerable to Cross-Site Scripting (XSS) and unauthorized resource loading.
+**Learning:** Next.js static exports (`next export`) do not support native `headers()` configurations in `next.config.js`. Therefore, security headers like CSP must be implemented via a `<meta httpEquiv="Content-Security-Policy">` tag in `pages/_app.tsx`. Furthermore, this tag must be rendered unconditionally outside of hydration mounting checks to ensure it is present in the initial statically generated HTML.
+**Prevention:** Always use `<meta>` tags for security headers in statically exported React/Next.js applications and ensure they are rendered unconditionally on the server/static generation side.
