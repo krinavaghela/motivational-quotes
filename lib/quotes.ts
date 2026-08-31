@@ -8,10 +8,15 @@ export interface CategoryQuote {
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
+let quotesCachePromise: Promise<Record<string, CategoryQuote[]>> | null = null;
+
 export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> => {
   try {
-    const response = await fetch(`${basePath}/data/quotesByCategory.json`);
-    const data = await response.json();
+    if (!quotesCachePromise) {
+      quotesCachePromise = fetch(`${basePath}/data/quotesByCategory.json`).then(res => res.json());
+    }
+
+    const data = await quotesCachePromise!;
     
     const categoryQuotes = data[category] || [];
     
@@ -22,6 +27,7 @@ export const fetchQuotesByCategory = async (category: string): Promise<Quote[]> 
       tags: [category],
     }));
   } catch (error) {
+    quotesCachePromise = null;
     console.error('Error fetching category quotes:', error);
     return [];
   }
