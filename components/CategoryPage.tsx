@@ -132,6 +132,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({ categoryId, onBack }) => {
             transition: 'transform 0.2s',
           }}
           title="Back to categories"
+          aria-label="Back to categories"
         >
           <ArrowBack />
         </IconButton>
@@ -147,6 +148,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({ categoryId, onBack }) => {
             transition: 'transform 0.2s',
           }}
           title="Home"
+          aria-label="Go home"
         >
           <Home />
         </IconButton>

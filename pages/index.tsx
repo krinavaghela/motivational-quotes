@@ -154,6 +154,7 @@ export default function Home() {
                 color="inherit"
                 sx={{ mr: 1 }}
                 title={themeMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                aria-label={themeMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               >
                 {themeMode === 'light' ? <Brightness4 /> : <Brightness7 />}
               </IconButton>
@@ -168,6 +169,7 @@ export default function Home() {
                 boxShadow: theme.palette.mode === 'light' ? '0 10px 20px rgba(108,99,255,0.18)' : 'none',
               }}
               title="Favorites"
+              aria-label="View favorites"
             >
               <Badge badgeContent={favorites.length} color="secondary">
                 <Favorite />
@@ -182,6 +184,7 @@ export default function Home() {
                 boxShadow: theme.palette.mode === 'light' ? '0 10px 20px rgba(108,99,255,0.18)' : 'none',
               }}
               title="Settings"
+              aria-label="View settings"
             >
               <Settings />
             </IconButton>
