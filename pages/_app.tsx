@@ -1,6 +1,7 @@
 import React, { useEffect, useState, createContext, useContext } from 'react';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import type { AppProps } from 'next/app';
+import Head from 'next/head';
 import { lightTheme, darkTheme } from '@/theme/theme';
 import { getStorageData } from '@/lib/storage';
 
@@ -55,15 +56,26 @@ export default function App({ Component, pageProps }: AppProps) {
     };
   }, [mounted]);
 
+  const cspContent = `default-src 'self'; script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ""}; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data: https:; font-src 'self' data:; media-src 'self' https:; frame-src 'self' https:;`;
+
   // Prevent hydration mismatch
   if (!mounted) {
-    return null;
+    return (
+      <>
+        <Head>
+          <meta httpEquiv="Content-Security-Policy" content={cspContent} />
+        </Head>
+      </>
+    );
   }
 
   const theme = themeMode === 'dark' ? darkTheme : lightTheme;
 
   return (
     <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
+      <Head>
+        <meta httpEquiv="Content-Security-Policy" content={cspContent} />
+      </Head>
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <Component {...pageProps} />
