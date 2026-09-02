@@ -1,0 +1,3 @@
+## 2026-09-02 - [In-Memory Caching for Concurrent Static JSON Fetches]
+**Learning:** In Next.js client-side data fetching, requesting the same static JSON file (like `quotesByCategory.json`) concurrently from multiple components causes redundant network requests. Additionally, a simple cache variable is not enough to prevent concurrent fetch races; a shared promise tracker is required.
+**Action:** Always implement a shared promise tracker alongside an in-memory cache for shared static files. Remember to clear rejected promises in the `.catch` block so failures aren't permanently cached, and use `!` to assert non-null after awaiting the promise to avoid TS2531.
