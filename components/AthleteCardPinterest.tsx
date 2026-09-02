@@ -219,6 +219,7 @@ const AthleteCardPinterest: React.FC<AthleteCardPinterestProps> = ({
                 e.stopPropagation();
                 if (onFavorite) onFavorite();
               }}
+              aria-label={isFavorite ? `Remove ${athlete.name} from favorites` : `Add ${athlete.name} to favorites`}
               sx={{
                 backgroundColor: alpha('#fff', 0.9),
                 color: isFavorite ? 'error.main' : 'text.secondary',
@@ -228,7 +229,6 @@ const AthleteCardPinterest: React.FC<AthleteCardPinterestProps> = ({
                 },
                 transition: 'all 0.2s ease',
               }}
-              aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
             >
               {isFavorite ? <Favorite fontSize="small" /> : <FavoriteBorder fontSize="small" />}
             </IconButton>
@@ -239,6 +239,7 @@ const AthleteCardPinterest: React.FC<AthleteCardPinterestProps> = ({
                   e.stopPropagation();
                   if (onShare) onShare();
                 }}
+                aria-label={`Share ${athlete.name}`}
                 sx={{
                   backgroundColor: alpha('#fff', 0.9),
                   color: 'text.secondary',
@@ -248,7 +249,6 @@ const AthleteCardPinterest: React.FC<AthleteCardPinterestProps> = ({
                   },
                   transition: 'all 0.2s ease',
                 }}
-                aria-label="Share athlete story"
               >
                 <Share fontSize="small" />
               </IconButton>
