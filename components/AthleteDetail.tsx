@@ -104,12 +104,12 @@ const AthleteDetail: React.FC<AthleteDetailProps> = ({
       <Box sx={{ mb: 4, display: 'flex', alignItems: 'center', gap: 2 }}>
         <IconButton
           onClick={onBack}
+          aria-label="Go back"
           sx={{
             backgroundColor: theme.palette.mode === 'dark' 
               ? 'rgba(255,255,255,0.1)' 
               : 'rgba(0,0,0,0.05)',
           }}
-          aria-label="Go back"
         >
           <ArrowBack />
         </IconButton>

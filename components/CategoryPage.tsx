@@ -123,6 +123,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({ categoryId, onBack }) => {
       <Box sx={{ mb: 4, display: 'flex', alignItems: 'center', gap: 2 }}>
         <IconButton
           onClick={onBack}
+          aria-label="Go back"
           sx={{
             background: `linear-gradient(135deg, ${category.gradient[0]}, ${category.gradient[1]})`,
             color: 'white',
@@ -137,6 +138,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({ categoryId, onBack }) => {
         </IconButton>
         <IconButton
           onClick={onBack}
+          aria-label="Go home"
           sx={{
             background: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
             color: 'primary.main',
